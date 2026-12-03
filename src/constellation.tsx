@@ -95,10 +95,31 @@ export default function Constellation({ contacts, width = 800, height = 800 }: P
 	const companies = root.children;
 	if (companies !== undefined) {
 		for (const company of companies) {
+            const personLines: ReactElement[] = [];
 			const personDots: ReactElement[] = [];
 
 			const people = company.children;
 			if (people !== undefined) {
+
+				for (let i = 0; i < people.length - 1; i++) {
+					const current = people[i];
+					const next = people[i + 1];
+
+					const line = (
+						<line
+							key={"line-" + i}
+							x1={current.x}
+							y1={current.y}
+							x2={next.x}
+							y2={next.y}
+							stroke="#6f86c9"
+							strokeOpacity={0.6}
+							strokeWidth={1}
+						/>
+					);
+					personLines.push(line);
+				}
+
 				for (const person of people) {
 					const dot = (
 						<circle
@@ -134,13 +155,14 @@ export default function Constellation({ contacts, width = 800, height = 800 }: P
 					>
 						{company.data.name}
 					</text>
+                    {personLines}
 					{personDots}
 				</g>
 			);
 			companyDrawings.push(companyGroup);
 		}
 	}
-    
+
 	const viewBoxWidth = width + 80;
 	const viewBoxHeight = height + 80;
 	const viewBox = "-40 -40 " + viewBoxWidth + " " + viewBoxHeight;
