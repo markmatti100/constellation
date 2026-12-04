@@ -3,4 +3,7 @@ export type Contact = {
     name: string;
     company: string;
     position: string;
-}
+    field: string;
+};
+
+export type GroupBy = "company" | "field";
