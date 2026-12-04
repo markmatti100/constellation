@@ -1,6 +1,7 @@
+import { useMemo } from "react";
 import * as d3 from "d3";
 import type { ReactElement } from "react";
-import type { Contact } from "./types";
+import type { Contact, GroupBy } from "./types";
 
 type TreeNode = { 
     id?: string; 
@@ -10,7 +11,8 @@ type TreeNode = {
 };
 
 type Props = { 
-    contacts: Contact[]; 
+    contacts: Contact[];
+    groupBy: GroupBy; 
     width?: number; 
     height?: number };
 
